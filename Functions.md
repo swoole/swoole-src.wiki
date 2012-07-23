@@ -19,13 +19,18 @@ timeout: reactor's timeout setting<br />
 <br />
 ## swoole_server_handle($serv, $handle_name, $handle_function)
 $handle_name: callback name<br />
-onStart : When server start will call this function.<br />
-onConnect: When have a new connect, will call this function.<br />
-onReceive: When receive data, will call this function.<br />
-onClose: When client close connection, will call this function.<br />
-onShutdown: When server stop, will call this function.<br />
+onStart($serv) : When server start will call this function.<br />
+onConnect($serv, $fd, $reactor_id): When have a new connect, will call this function.<br />
+onReceive($serv, $fd, $reactor_id, $data): When receive data, will call this function.<br />
+onClose($serv, $fd, $reactor_id): When client close connection, will call this function.<br />
+onShutdown($serv): When server stop, will call this function.<br />
 <br />
 $handle_function: php callback function<br />
 <br />
 ## swoole_server_start($serv)
 start the server.<br />
+## swoole_server_send($serv, $fd, $data)
+send the data to client socket.<br />
+$fd: client fd.<br />
+## swoole_server_close($serv, $fd, $reactor_id)
+close a connect.
