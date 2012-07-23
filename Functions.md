@@ -34,3 +34,6 @@ send the data to client socket.<br />
 $fd: client fd.<br />
 ## swoole_server_close($serv, $fd, $reactor_id)
 close a connect.
+## swoole_getsock($fd)
+convert swoole fd to a sockets resource.Swoole extension's fd is integer.Sockets extension's fd is resource.This function can can convert it.
+eg: $sock = swoole_getsock(9); socket_get_option($sock);
