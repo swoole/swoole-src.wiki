@@ -20,7 +20,13 @@ $serv->on('close', function ($serv, $fd) {
 $serv->start();
 ```
 
-## listen
-```php
-Server::listen(string $host, int $port, int $type) : Server\Port;
-```
+## Methods
+
+* `Server::listen(string $host, int $port, int $type)`
+* `Server::set(array $options)`
+* `Server::on(string $eventName, callable $callback)`
+* `Server::start()`
+
+
+
+
