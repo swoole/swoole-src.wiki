@@ -17,6 +17,19 @@
 
 Tool
 ---
+* [SMProxy](https://github.com/louislivi/smproxy) 一个基于mysql协议，swoole 开发的mysql数据库连接池。将数据库连接作为对象存储在内存中，当用户需要访问数据库时，首次会建立连接，后面并非建立一个新的连接，而是从连接池中取出一个已建立的空闲连接对象。使用完毕后，用户也并非将连接关闭，而是将连接放回连接池中，以供下一个请求访问使用。而连接的建立、断开都由连接池自身来管理。同时，还可以通过设置连接池的参数来控制连接池中的初始连接数、连接的上下限数以及每个连接的最大使用次数、最大空闲时间等等。也可以通过其自身的管理机制来监视数据库连接的数量、使用情况等。超出最大连接数会采用协程挂起 等到有连接关闭再恢复协程继续操作。能够大幅度降低数据库压力，提升数据库操作效率。
+    ```
+    支持读写分离
+    支持数据库连接池，能够有效解决PHP带来的数据库连接瓶颈
+    支持SQL92标准
+    遵守Mysql原生协议，跨语言，跨平台的通用中间件代理。
+    支持多个数据库连接，多个数据库，多个用户，灵活搭配。
+    支持mysql事物
+    采用协程调度
+    支持 HandshakeV10 协议版本
+    完美兼容mysql5.6-5.7
+    兼容各大框架，无缝提升性能
+    ```
 * [swoole-ide-helper](https://github.com/EagleWu/swoole-ide-helper) 在IDE下自动识别swoole 扩展的类、函数、宏，自动补全函数名
 * [redis-async](https://github.com/swoole/redis-async) 基于swoole开发的异步Redis+连接池，性能非常强劲。使用redis-async开发的Web应用，QPS可以高达3.5万QPS，超过php-fpm+php-redis扩展性能的10倍。
 * [mysql-async](https://github.com/swoole/mysql-async) 基于swoole扩展开发的异步MySQL类库，内置连接池和SQL任务排队机制
@@ -31,6 +44,19 @@ Tool
 
 Protocol
 ----
+- [SMProxy](https://github.com/louislivi/smproxy) 一个基于mysql协议，swoole 开发的mysql数据库连接池。将数据库连接作为对象存储在内存中，当用户需要访问数据库时，首次会建立连接，后面并非建立一个新的连接，而是从连接池中取出一个已建立的空闲连接对象。使用完毕后，用户也并非将连接关闭，而是将连接放回连接池中，以供下一个请求访问使用。而连接的建立、断开都由连接池自身来管理。同时，还可以通过设置连接池的参数来控制连接池中的初始连接数、连接的上下限数以及每个连接的最大使用次数、最大空闲时间等等。也可以通过其自身的管理机制来监视数据库连接的数量、使用情况等。超出最大连接数会采用协程挂起 等到有连接关闭再恢复协程继续操作。能够大幅度降低数据库压力，提升数据库操作效率。
+    ```
+    支持读写分离
+    支持数据库连接池，能够有效解决PHP带来的数据库连接瓶颈
+    支持SQL92标准
+    遵守Mysql原生协议，跨语言，跨平台的通用中间件代理。
+    支持多个数据库连接，多个数据库，多个用户，灵活搭配。
+    支持mysql事物
+    采用协程调度
+    支持 HandshakeV10 协议版本
+    完美兼容mysql5.6-5.7
+    兼容各大框架，无缝提升性能
+    ```
 - [swoole_mqtt_php](https://github.com/xavier-chen/swoole_mqtt_php) 基于swoole实现的mqtt协议消息通信服务器
 - [syar](https://github.com/stcer/syar) 基于swoole实现的yar服务, php7 + swoole的性能超强。
 - [FastCGI协议](https://github.com/swoole/framework/blob/master/libs/Swoole/Protocol/FastCGI.php) 基于swoole的FastCGI服务器实现
